@@ -1,0 +1,96 @@
+:root{--dent:#e0ddd7;--warn:#9c3f2a}
+
+/* 배치 */
+.board.left{grid-template-columns:176px 1fr}
+.board.left h1{grid-column:1}
+.board.left>:not(h1){grid-column:2}
+.sheet{max-width:1280px;margin:0 auto;padding:64px;display:grid;gap:48px}
+h1.flat{grid-column:auto;grid-row:auto;writing-mode:horizontal-tb;align-self:auto;justify-self:start;font-size:72px;letter-spacing:-.02em;white-space:normal}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:start}
+.w4{grid-column:span 4}.w5{grid-column:span 5}.w7{grid-column:span 7}.w8{grid-column:span 8}.w12{grid-column:span 12}
+.stack{display:grid;gap:24px;align-content:start}
+.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slab{padding:40px;border-radius:56px;background:var(--face);box-shadow:var(--raise-big)}
+.read{max-width:720px;display:grid;gap:24px}
+.read p{font-size:22px;line-height:1.8}
+.read .lead{font-size:28px;line-height:1.5}
+.read h2{margin-top:48px}
+.num{letter-spacing:-.06em}
+.sub{color:var(--sub)}
+
+/* 누르는 것 */
+.soft{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 32px;border-radius:32px;background:var(--face);box-shadow:var(--raise)}
+.soft:active{box-shadow:var(--press)}
+.tabs{display:inline-flex;gap:8px;padding:8px;border-radius:40px;background:var(--dent);box-shadow:var(--press)}
+.tabs button{min-height:56px;padding:0 24px;border-radius:32px;background:none;color:var(--sub)}
+.tabs [aria-selected=true]{background:var(--face);box-shadow:4px 4px 12px #c3bbb3b3,-4px -4px 8px #f8f7f3;color:var(--ink);font-weight:500}
+
+/* 고르고 적는 것 */
+.field{display:grid;gap:8px}
+.field input,.field select,.field textarea{width:100%;min-height:72px;padding:0 24px;border:0;border-radius:24px;background:var(--dent);box-shadow:var(--press);color:var(--ink);font:inherit;font-size:24px}
+.field textarea{padding:24px;min-height:160px}
+.error{color:var(--warn);min-height:30px}
+.choice,.check,.switch{position:relative;display:flex;align-items:center;cursor:pointer}
+.choice input,.check input,.switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice:has(:focus-visible),.check:has(:focus-visible),.switch:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px;border-radius:32px}
+.choices{display:grid;gap:24px}
+.choice span{flex:1;display:flex;align-items:center;min-height:72px;padding:8px 32px;border-radius:32px;background:var(--face);box-shadow:var(--raise);font-size:24px}
+.choice input:checked+span{box-shadow:var(--press);font-weight:500}
+.check{gap:24px;min-height:72px;font-size:28px}
+.check i{flex:none;width:40px;height:40px;border-radius:16px;background:var(--dent);box-shadow:var(--press);display:grid;place-items:center}
+.check input:checked~i::after{content:"";width:24px;height:24px;background:var(--ink);clip-path:polygon(8% 52%,20% 40%,40% 60%,80% 18%,92% 30%,40% 84%)}
+.check input:checked~span{color:var(--sub)}
+.switch{justify-content:space-between;gap:24px;min-height:56px;font-size:24px}
+.switch i{flex:none;width:96px;height:48px;border-radius:24px;background:var(--dent);box-shadow:var(--press);position:relative}
+.switch i::after{content:"";position:absolute;left:6px;top:6px;width:36px;height:36px;border-radius:50%;background:var(--face);box-shadow:2px 2px 6px #a9a199}
+.switch input:checked~i::after{left:54px;background:var(--face-point);box-shadow:inset 1px 1px 2px #ffffff4d,2px 3px 6px #8f867d}
+
+/* 보여 주는 것 */
+.well{padding:24px 32px;border-radius:32px;background:var(--dent);box-shadow:var(--press)}
+.bar{height:24px;border-radius:16px;background:var(--dent);box-shadow:var(--press);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--v);border-radius:16px;background:linear-gradient(#5a5852,#3d3c38 45%,#2f2e2b);box-shadow:inset 0 1px 2px #ffffff4d,3px 0 6px #a9a19999;transition:width .4s ease-out}
+.chart{display:flex;align-items:flex-end;gap:24px;height:320px}
+.chart li{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.chart i{width:100%;max-width:96px;height:var(--v);border-radius:24px;background:var(--face);box-shadow:var(--raise)}
+.chart .now i{background:var(--face-point);box-shadow:var(--raise-point)}
+.dial{width:272px;height:272px;border-radius:50%;background:var(--face);box-shadow:var(--raise-big);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .value{font-size:64px;line-height:1.25}
+.table{width:100%;border-spacing:0 8px;font-size:24px}
+.table th{text-align:left;font-weight:400;font-size:20px;color:var(--sub);padding:8px 32px}
+.table td{padding:16px 32px}
+.table .n{text-align:right}
+.table .pick td{background:var(--dent);font-weight:500}
+.table .pick td:first-child{border-radius:32px 0 0 32px}
+.table .pick td:last-child{border-radius:0 32px 32px 0}
+.fold{padding:0;border-radius:32px;background:var(--face);box-shadow:var(--raise)}
+.fold summary{display:flex;align-items:center;min-height:80px;padding:8px 32px;font-size:24px;font-weight:500;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold[open]{box-shadow:var(--press)}
+.fold p{padding:0 32px 32px;font-size:22px;line-height:1.7}
+dialog{margin:auto;width:min(560px,calc(100vw - 48px));padding:48px;border:0;border-radius:56px;background:var(--face);color:var(--ink);box-shadow:var(--raise-big)}
+dialog::backdrop{background:#3a393566}
+dialog form,dialog .stack{margin-top:32px}
+
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+@media(max-width:760px){
+  .sheet{padding:40px 24px 64px;gap:32px}
+  h1.flat{font-size:52px}
+  .top{display:grid;gap:24px;justify-content:stretch}
+  .cols{grid-template-columns:minmax(0,1fr);gap:32px}
+  .w4,.w5,.w7,.w8,.w12{grid-column:auto}
+  .slab{padding:32px 24px;border-radius:40px}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:0 8px;text-align:center}
+  .chart{gap:16px;height:240px}
+  .dial{width:200px;height:200px;margin:0 auto}
+  .dial .value{font-size:52px}
+  .table{font-size:20px}
+  .table th,.table td{padding-left:16px;padding-right:16px}
+  .read p,.fold p{font-size:20px}
+  .fold p{padding:0 24px 24px}
+  .fold summary,.well{padding-left:24px;padding-right:24px}
+  .check{font-size:24px}
+  dialog{padding:32px 24px;border-radius:40px}
+}

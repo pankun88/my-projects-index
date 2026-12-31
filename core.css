@@ -1,0 +1,77 @@
+:root{
+  --ink:#3a3935;--sub:#6b6762;--accent:#1f7f86;
+  --face:linear-gradient(145deg,#eeede9,#e7e5e0 45%,#dfdcd7);
+  --raise-big:24px 24px 48px #bdb4acb3,-16px -16px 40px #f8f7f3;
+  --raise:8px 8px 24px #c3bbb3b3,-8px -8px 20px #f8f7f3;
+  --press:inset 6px 6px 12px #c3bbb3b3,inset -6px -6px 12px #f8f7f3;
+  --face-point:linear-gradient(145deg,#53514b,#3d3c38 45%,#2f2e2b);
+  --raise-point:inset 1px 1px 2px #ffffff4d,inset -2px -3px 6px #00000047,8px 10px 20px #b3a99fb3,-4px -4px 12px #f8f7f3;
+  --press-point:inset 4px 4px 10px #00000080,inset -1px -1px 2px #ffffff26;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+body{min-height:100vh;background:linear-gradient(165deg,#e8e7e2,#e5e3de 55%,#e0ddd8);color:var(--ink);font:400 20px/1.5 Paperlogy,sans-serif;font-synthesis:none;font-variant-numeric:proportional-nums;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;text-align:left}
+strong,b,h1,h2{font-weight:500}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+
+.board{min-height:100vh;display:grid;grid-template-columns:1fr 176px;gap:48px;align-items:center;padding:64px}
+h1{grid-column:2;grid-row:1;align-self:start;justify-self:center;writing-mode:vertical-rl;font-size:96px;line-height:1.2;letter-spacing:.12em;white-space:nowrap}
+h1 i{font-style:normal;text-combine-upright:all;letter-spacing:0;margin-bottom:8px}
+.long{font-size:88px}
+
+.panel{grid-column:1;grid-row:1;min-height:672px;padding:40px;border-radius:56px;background:var(--face);box-shadow:var(--raise-big);display:grid;grid-template-columns:1fr 272px;grid-template-rows:auto 1fr auto;gap:32px}
+.lead{grid-column:1/-1;font-size:28px;line-height:1.5}
+.lead b{color:var(--accent)}
+.up{display:block;padding:24px 32px;border-radius:32px;background:var(--face);box-shadow:var(--raise)}
+a.up:active,.up[aria-pressed=true]{box-shadow:var(--press)}
+.big{display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.side{display:grid;gap:24px}
+.side .up{display:flex;flex-direction:column;justify-content:center;padding:8px 32px}
+.label{display:block;color:var(--sub)}
+.value{display:block;font-size:32px;font-weight:500;line-height:1.4}
+.big .label{font-size:22px}
+.big .value{font-size:64px;line-height:1.25}
+.big p{font-size:24px;line-height:1.6;margin-top:8px}
+.foot{grid-column:1/-1;display:grid;grid-template-columns:1fr 272px;gap:32px;align-items:center}
+.quiet{display:flex;align-items:center;min-height:48px;padding-left:40px;color:var(--sub)}
+.pill{display:flex;align-items:center;justify-content:center;width:100%;min-height:72px;padding:0 24px;border-radius:40px;background:var(--face-point);color:#fff;font-size:22px;font-weight:500;box-shadow:var(--raise-point)}
+.pill:active{box-shadow:var(--press-point)}
+
+h2{font-size:28px;line-height:1.5}
+.below{padding:32px 64px 96px;display:grid;gap:64px}
+.two,.three{display:grid;gap:32px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr);margin-top:32px}
+.two .up{padding:40px}
+.two p{font-size:22px;line-height:1.7;margin-top:16px}
+
+@media(prefers-reduced-motion:no-preference){
+  .s1,.s2{animation:show .6s ease-out backwards}
+  .s2{animation-delay:.6s}
+  @keyframes show{from{opacity:0}}
+}
+
+@media(max-width:760px){
+  .board{display:block;min-height:0;padding:40px 24px 64px}
+  h1{writing-mode:horizontal-tb;justify-self:start;font-size:64px;letter-spacing:-.02em;margin-bottom:32px}
+  h1 i{margin:0}
+  .long{font-size:52px}
+  .panel{display:block;min-height:0;padding:32px 24px;border-radius:40px}
+  .lead{font-size:24px}
+  .big{min-height:240px;margin:24px 0;padding:24px}
+  .big .value{font-size:44px}
+  .big p{font-size:22px}
+  .side{gap:16px}
+  .side .up{padding:16px 24px}
+  .foot{display:flex;flex-direction:column-reverse;gap:8px;margin-top:24px}
+  .quiet{padding:0}
+  .below{padding:0 24px 64px;gap:48px}
+  .two,.three{grid-template-columns:1fr;gap:24px}
+  .three{margin-top:24px}
+  .two .up{padding:32px 24px}
+  .two p{font-size:20px}
+}
